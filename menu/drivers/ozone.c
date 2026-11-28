@@ -1791,6 +1791,56 @@ static ozone_theme_t ozone_theme_selenium = {
    NULL,                                            /* name */
 };
 
+/* Oblivium: deep navy with a light blue accent; the fork's default */
+static const float ozone_sidebar_background_oblivium[16]          = COLOR_HEX_TO_FLOAT(0x141B2D, 1.0f);
+static const float ozone_background_libretro_running_oblivium[16] = {
+   0.055f, 0.075f, 0.125f, 0.75f,
+   0.055f, 0.075f, 0.125f, 0.75f,
+   0.055f, 0.075f, 0.125f, 1.0f,
+   0.055f, 0.075f, 0.125f, 1.0f,
+};
+static const float ozone_border_0_oblivium[16]                    = COLOR_HEX_TO_FLOAT(0x4DA3FF, 1.0f);
+static const float ozone_border_1_oblivium[16]                    = COLOR_HEX_TO_FLOAT(0x7C6BFF, 1.0f);
+
+static ozone_theme_t ozone_theme_oblivium = {
+   /* Background color */
+   COLOR_HEX_TO_FLOAT(0x0E1320, 1.0f),                   /* background */
+   ozone_background_libretro_running_oblivium,           /* background_libretro_running */
+
+   /* Float colors for quads and icons */
+   COLOR_HEX_TO_FLOAT(0x2A3550, 1.0f),                   /* header_footer_separator */
+   COLOR_HEX_TO_FLOAT(0xE8ECF5, 1.0f),                   /* text */
+   COLOR_HEX_TO_FLOAT(0x1D2A47, 1.0f),                   /* selection */
+   COLOR_HEX_TO_FLOAT(0x4DA3FF, 1.0f),                   /* selection_border */
+   COLOR_HEX_TO_FLOAT(0x202A40, 1.0f),                   /* entries_border */
+   COLOR_HEX_TO_FLOAT(0xE8ECF5, 1.0f),                   /* entries_icon */
+   COLOR_HEX_TO_FLOAT(0x4DA3FF, 1.0f),                   /* text_selected */
+   COLOR_HEX_TO_FLOAT(0x1A2338, 1.0f),                   /* message_background */
+
+   /* RGBA colors for text */
+   0xE8ECF5FF,                                           /* text_rgba */
+   0xE8ECF5FF,                                           /* text_sidebar_rgba */
+   0x4DA3FFFF,                                           /* text_selected_rgba */
+   0x8792ABFF,                                           /* text_sublabel_rgba */
+
+   /* Screensaver 'tint' (RGB24) */
+   0x4DA3FF,                                             /* screensaver_tint */
+
+   /* Sidebar color */
+   ozone_sidebar_background_oblivium,                    /* sidebar_background */
+   ozone_sidebar_background_oblivium,                    /* sidebar_top_gradient */
+   ozone_sidebar_background_oblivium,                    /* sidebar_bottom_gradient */
+
+   /* Fancy cursor colors */
+   ozone_border_0_oblivium,                              /* cursor_border_0 */
+   ozone_border_1_oblivium,                              /* cursor_border_1 */
+
+   {0},                                                  /* textures */
+
+   /* No theme assets */
+   NULL                                                  /* name */
+};
+
 /* Omarchy: colours read from "ozone_omarchy.cfg" next to retroarch.cfg
  * (keys 0xRRGGBB), so an external program can keep the menu in sync
  * with the desktop palette. A key left out keeps its default. */
@@ -2067,6 +2117,7 @@ static ozone_theme_t *ozone_themes[] = {
    &ozone_theme_selenium,
    &ozone_theme_evergarden,
    &ozone_theme_omarchy,
+   &ozone_theme_oblivium,
 };
 
 /* Forward declarations */

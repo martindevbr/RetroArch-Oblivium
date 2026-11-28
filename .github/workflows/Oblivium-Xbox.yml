@@ -1,0 +1,33 @@
+name: Oblivium Xbox
+
+on:
+  push:
+    branches: [oblivium]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uwp:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Add msbuild to PATH
+        uses: microsoft/setup-msbuild@v3
+
+      - name: Compile
+        working-directory: "${{github.workspace}}/pkg/msvc"
+        run: |
+          msbuild -p:"Configuration=Release" -p:"Platform=x64" .\RetroArch-msvc2026-UWP.sln
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oblivium-xbox-x64
+          path: pkg/msvc/AppPackages/RetroArch-msvc2026-UWP

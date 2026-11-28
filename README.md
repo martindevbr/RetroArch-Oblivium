@@ -1,3 +1,17 @@
+# Oblivium
+
+Oblivium is a fork of [RetroArch](https://github.com/libretro/RetroArch) aimed at Xbox consoles in Dev Mode. It tracks upstream and changes only the look:
+
+- A built-in Ozone colour theme, "Oblivium" (deep navy with a light blue accent), used by default.
+- Descriptions shown for the selected menu entry only.
+- Its own package identity and name, so it installs next to the official RetroArch.
+
+The work lives on the `oblivium` branch; `master` mirrors upstream. Each push builds the Xbox/UWP x64 package in the "Oblivium Xbox" workflow, and the package is attached to the run as an artifact.
+
+Oblivium is not affiliated with or endorsed by the Libretro team. Like RetroArch, it is licensed under the GPLv3. What follows is the upstream README.
+
+---
+
 [![Crowdin](https://badges.crowdin.net/retroarch/localized.svg)](https://crowdin.com/project/retroarch)
 
 # RetroArch

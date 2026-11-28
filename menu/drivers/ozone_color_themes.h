@@ -44,6 +44,7 @@
    X("purple_rain",        ozone_theme_purple_rain,        MENU_ENUM_LABEL_VALUE_OZONE_COLOR_THEME_PURPLE_RAIN) \
    X("selenium",           ozone_theme_selenium,           MENU_ENUM_LABEL_VALUE_OZONE_COLOR_THEME_SELENIUM) \
    X("evergarden",         ozone_theme_evergarden,         MENU_ENUM_LABEL_VALUE_OZONE_COLOR_THEME_EVERGARDEN) \
-   X("omarchy",            ozone_theme_omarchy,            MENU_ENUM_LABEL_VALUE_OZONE_COLOR_THEME_OMARCHY)
+   X("omarchy",            ozone_theme_omarchy,            MENU_ENUM_LABEL_VALUE_OZONE_COLOR_THEME_OMARCHY) \
+   X("oblivium",           ozone_theme_oblivium,           MENU_ENUM_LABEL_VALUE_OZONE_COLOR_THEME_OBLIVIUM)
 
 #endif
