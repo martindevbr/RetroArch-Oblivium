@@ -107,13 +107,13 @@
 #define FONT_SIZE_ENTRIES_SUBLABEL    18
 #define FONT_SIZE_SIDEBAR             24
 
-#define HEADER_HEIGHT                 87
-#define FOOTER_HEIGHT                 78
+#define HEADER_HEIGHT                 96
+#define FOOTER_HEIGHT                 66
 
 #define ENTRY_PADDING_HORIZONTAL_HALF 40
 #define ENTRY_PADDING_HORIZONTAL_FULL 130
 #define ENTRY_PADDING_VERTICAL        20
-#define ENTRY_HEIGHT                  50
+#define ENTRY_HEIGHT                  62
 #define ENTRY_SPACING                 8
 #define ENTRY_ICON_SIZE               46
 #define ENTRY_ICON_PADDING            15
@@ -123,7 +123,7 @@
 #define SIDEBAR_WIDTH                 408
 #define SIDEBAR_X_PADDING             40
 #define SIDEBAR_Y_PADDING             20
-#define SIDEBAR_ENTRY_HEIGHT          50
+#define SIDEBAR_ENTRY_HEIGHT          58
 #define SIDEBAR_ENTRY_Y_PADDING       10
 #define SIDEBAR_ENTRY_ICON_SIZE       46
 #define SIDEBAR_ENTRY_ICON_PADDING    15
@@ -1812,7 +1812,7 @@ static ozone_theme_t ozone_theme_oblivium = {
    COLOR_HEX_TO_FLOAT(0xE8ECF5, 1.0f),                   /* text */
    COLOR_HEX_TO_FLOAT(0x1D2A47, 1.0f),                   /* selection */
    COLOR_HEX_TO_FLOAT(0x4DA3FF, 1.0f),                   /* selection_border */
-   COLOR_HEX_TO_FLOAT(0x202A40, 1.0f),                   /* entries_border */
+   COLOR_HEX_TO_FLOAT(0x151D30, 1.0f),                   /* entries_border */
    COLOR_HEX_TO_FLOAT(0xE8ECF5, 1.0f),                   /* entries_icon */
    COLOR_HEX_TO_FLOAT(0x4DA3FF, 1.0f),                   /* text_selected */
    COLOR_HEX_TO_FLOAT(0x1A2338, 1.0f),                   /* message_background */
@@ -6696,6 +6696,23 @@ static void ozone_draw_entries(
          gfx_display_set_alpha(ozone->theme_dynamic.entries_border, alpha);
          gfx_display_set_alpha(ozone->theme_dynamic.entries_checkmark, alpha);
          last_border_alpha = alpha;
+      }
+
+      /* Oblivium draws each entry as a card instead of ruled lines */
+      if (ozone->theme == &ozone_theme_oblivium)
+      {
+         gfx_display_draw_quad(
+               p_disp,
+               userdata,
+               video_dims,
+               border_start_x,
+               border_start_y + ozone->dimensions.spacer_3px,
+               VIDEO_SCALE_PACK(entry_width,
+                     button_height - ozone->dimensions.spacer_5px),
+               video_dims,
+               ozone->theme_dynamic.entries_border,
+               NULL);
+         goto border_iterate;
       }
 
       /* Borders */
