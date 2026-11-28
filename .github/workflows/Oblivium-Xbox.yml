@@ -12,6 +12,15 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Last official UWP package that ships cores; UWP only loads them from inside the package
+  CORES_PACKAGE: https://buildbot.libretro.com/stable/1.19.1/windows-msvc2019-uwp/x64/RetroArch-msvc2019-UWP_x64.appx
+  CORES: >-
+    snes9x nestopia fceumm genesis_plus_gx picodrive mgba gambatte sameboy
+    mupen64plus_next parallel_n64 swanstation pcsx_rearmed melonds desmume
+    ppsspp flycast fbneo mame2003_plus mednafen_pce_fast stella prosystem
+    mednafen_saturn dolphin pcsx2
+
 jobs:
   uwp:
     runs-on: windows-2025
@@ -21,6 +30,28 @@ jobs:
 
       - name: Add msbuild to PATH
         uses: microsoft/setup-msbuild@v3
+
+      - name: Bundle cores
+        shell: pwsh
+        run: |
+          $dest = "pkg/msvc/msvc-uwp/cores/x64/cores"
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          curl.exe -fL --retry 3 -o cores.appx $env:CORES_PACKAGE
+          $names = $env:CORES -split '\s+' | Where-Object { $_ } | ForEach-Object { "cores/${_}_libretro.dll" }
+          7z e cores.appx "-o$dest" $names -y
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item cores.appx
+          $got = (Get-ChildItem $dest -Filter *.dll).Count
+          if ($got -ne $names.Count) { throw "expected $($names.Count) cores, got $got" }
+
+      - name: Set package version
+        shell: pwsh
+        run: |
+          # A package with the same version does not install over the previous one
+          $manifest = "pkg/msvc/msvc-uwp/Package.appxmanifest"
+          $text = Get-Content $manifest -Raw
+          $text = $text -replace '(<Identity [^>]*Version="\d+\.\d+\.\d+)\.\d+"', "`$1.${{ github.run_number }}`""
+          Set-Content $manifest $text -NoNewline
 
       - name: Compile
         working-directory: "${{github.workspace}}/pkg/msvc"
